@@ -10,7 +10,7 @@ export default function CampusPage() {
       <p className="muted">{ADDRESS.join(', ')}. {LANDMARK}.</p>
 
       <div className="map-wrap">
-        <iframe title="Map showing the location of Grace Peniel College" src={MAP_EMBED_SRC} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+        <iframe title="Map showing the location of Grace Peniel School" src={MAP_EMBED_SRC} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
       </div>
       <p style={{ marginTop: 12 }}>
         <a className="btn" href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noopener noreferrer">Get directions</a>

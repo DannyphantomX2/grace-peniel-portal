@@ -28,9 +28,9 @@ export default function Login() {
     <div className="stage">
       <header className="copy">
         <div className="brand">
-          <Image src="/logo.png" alt="Grace Peniel College logo" width={64} height={64} priority />
+          <Image src="/logo.png" alt="Grace Peniel School logo" width={64} height={64} priority />
           <div>
-            <span className="brand-name">GRACE PENIEL COLLEGE</span>
+            <span className="brand-name">GRACE PENIEL SCHOOL</span>
             <span className="brand-tag">Learn, Dream and Succeed</span>
           </div>
         </div>

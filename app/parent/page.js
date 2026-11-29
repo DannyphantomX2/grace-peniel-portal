@@ -16,7 +16,7 @@ export default async function ParentHome() {
   return (
     <main>
       <div className="row">
-        <div><h1>Welcome, {me?.full_name}</h1><p className="muted">Grace Peniel College parent portal</p></div>
+        <div><h1>Welcome, {me?.full_name}</h1><p className="muted">Grace Peniel School parent portal</p></div>
         <form action={signOut}><button>Sign out</button></form>
       </div>
 

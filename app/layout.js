@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const display = Playfair_Display({ subsets: ['latin'], variable: '--font-display', weight: ['500', '700'], style: ['normal', 'italic'] });
 const grotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-grotesk' });
 
-export const metadata = { title: 'Grace Peniel College Portal' };
+export const metadata = { title: 'Grace Peniel School Portal' };
 
 export default function RootLayout({ children }) {
   return (

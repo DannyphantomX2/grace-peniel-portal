@@ -11,7 +11,7 @@ export default function SiteHeader() {
     <header className="site-header">
       <a href="/" className="site-brand">
         <Image src="/logo.png" alt="" width={36} height={36} />
-        <span>Grace Peniel College</span>
+        <span>Grace Peniel School</span>
       </a>
     </header>
   );
