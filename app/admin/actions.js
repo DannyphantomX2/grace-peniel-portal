@@ -50,23 +50,34 @@ export async function removeParent(formData) {
   revalidatePath('/admin');
 }
 
-export async function addStudent(formData) {
+async function createStudent(formData) {
   const admin = await requireRole(STAFF);
   const row = {
     parent_id: String(formData.get('parent_id') ?? '') || null,
-    full_name: String(formData.get('full_name')).trim(),
+    full_name: String(formData.get('full_name') ?? '').trim(),
     sex: String(formData.get('sex') || '') || null,
-    class_name: String(formData.get('class_name')).trim(),
+    class_name: String(formData.get('class_name') ?? '').trim(),
   };
-  if (!row.full_name || !row.class_name) return;
+  if (!row.full_name || !row.class_name) return { error: "Enter the student's full name and class." };
   if (row.parent_id) {
     const { data: p } = await supabaseAdmin().from('profiles').select('role').eq('id', row.parent_id).single();
-    if (p?.role !== 'parent') return; // a student can only be linked to a parent account
+    if (p?.role !== 'parent') return { error: 'Choose a parent account, or leave the parent empty.' };
   }
-  await supabaseAdmin().from('students').insert(row);
-  await log(admin, 'student_added', row);
+  const { error } = await supabaseAdmin().from('students').insert(row);
+  if (error) {
+    const needsScript = /parent_id/.test(error.message) && /null/i.test(error.message);
+    return { error: needsScript ? 'The database still requires a parent. Run the unassigned-students.sql script in Supabase, then try again.' : error.message };
+  }
+  await log(admin, 'student_added', row); // only recorded when the student was really saved
   revalidatePath('/admin');
+  return { ok: true, name: row.full_name, assigned: Boolean(row.parent_id) };
 }
+
+// the small "add child" box inside each parent's card
+export async function addStudent(formData) { await createStudent(formData); }
+
+// the main "Add a student" form, which shows the result on screen
+export async function addStudentChecked(_prev, formData) { return createStudent(formData); }
 
 export async function signOut() {
   await (await supabaseServer()).auth.signOut();

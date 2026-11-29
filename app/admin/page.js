@@ -1,6 +1,7 @@
 import ResetPasswordButton from "./reset-password-button";
 import { supabaseServer } from '@/lib/supabase-server';
 import AddParentForm from './add-parent-form';
+import AddStudentForm from './add-student-form';
 import { removeParent, addStudent, assignStudent, unassignStudent, signOut } from './actions';
 
 export default async function AdminHome() {
@@ -28,16 +29,7 @@ export default async function AdminHome() {
       <AddParentForm />
 
       <h2>Add a student</h2>
-      <form action={addStudent} className="card">
-        <div className="grid">
-          <div><label htmlFor="ns_name">Student's full name</label><input id="ns_name" name="full_name" required /></div>
-          <div><label htmlFor="ns_class">Class</label><input id="ns_class" name="class_name" list="class-list" placeholder="e.g. Senior Secondary One" required />
-            <datalist id="class-list">{classes.map((c) => <option key={c} value={c} />)}</datalist></div>
-          <div><label htmlFor="ns_sex">Sex</label><select id="ns_sex" name="sex"><option value="">Choose</option><option>Male</option><option>Female</option></select></div>
-          <div><label htmlFor="ns_parent">Parent</label><select id="ns_parent" name="parent_id"><option value="">Not yet, assign later</option>{parentOptions}</select></div>
-          <div><button>Add student</button></div>
-        </div>
-      </form>
+      <AddStudentForm classes={classes} parents={(parents ?? []).map((x) => ({ id: x.id, full_name: x.full_name }))} />
 
       <h2>Students without a parent ({unassigned.length})</h2>
       {!unassigned.length && <p className="muted">Every student is linked to a parent.</p>}
