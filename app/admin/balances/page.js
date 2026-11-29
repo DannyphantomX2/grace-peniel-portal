@@ -69,7 +69,7 @@ export default async function Balances({ searchParams }) {
                 <tr key={r.id}>
                   <td>{r.full_name}</td>
                   <td>{r.class_name}</td>
-                  <td>{r.profiles?.full_name}{r.profiles?.phone && <><br /><a href={`tel:${r.profiles.phone}`}>{r.profiles.phone}</a></>}</td>
+                  <td>{r.profiles?.full_name ?? <span className="muted">No parent assigned</span>}{r.profiles?.phone && <><br /><a href={`tel:${r.profiles.phone}`}>{r.profiles.phone}</a></>}</td>
                   <td>{money(r.fee)}</td>
                   <td>{money(r.paid)}</td>
                   <td><span className={`badge ${r.balance > 0 ? 'attn' : ''}`}>{r.balance > 0 ? money(r.balance) : r.balance < 0 ? `Credit ${money(-r.balance)}` : 'Paid'}</span></td>

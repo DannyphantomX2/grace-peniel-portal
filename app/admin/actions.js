@@ -53,12 +53,16 @@ export async function removeParent(formData) {
 export async function addStudent(formData) {
   const admin = await requireRole(STAFF);
   const row = {
-    parent_id: String(formData.get('parent_id')),
+    parent_id: String(formData.get('parent_id') ?? '') || null,
     full_name: String(formData.get('full_name')).trim(),
     sex: String(formData.get('sex') || '') || null,
     class_name: String(formData.get('class_name')).trim(),
   };
   if (!row.full_name || !row.class_name) return;
+  if (row.parent_id) {
+    const { data: p } = await supabaseAdmin().from('profiles').select('role').eq('id', row.parent_id).single();
+    if (p?.role !== 'parent') return; // a student can only be linked to a parent account
+  }
   await supabaseAdmin().from('students').insert(row);
   await log(admin, 'student_added', row);
   revalidatePath('/admin');
@@ -82,4 +86,25 @@ export async function resetParentPassword(_prev, formData) {
   await db.from('profiles').update({ must_change_password: true }).eq('id', id);
   await log(admin, 'password_reset', { id, full_name: p.full_name });
   return { ok: true, tempPassword };
+}
+
+export async function assignStudent(formData) {
+  const admin = await requireRole(STAFF);
+  const student_id = String(formData.get('student_id') ?? ''), parent_id = String(formData.get('parent_id') ?? '');
+  if (!student_id || !parent_id) return;
+  const db = supabaseAdmin();
+  const { data: p } = await db.from('profiles').select('role, full_name').eq('id', parent_id).single();
+  if (p?.role !== 'parent') return;
+  const { error } = await db.from('students').update({ parent_id }).eq('id', student_id);
+  if (!error) await log(admin, 'student_assigned', { student_id, parent: p.full_name });
+  revalidatePath('/admin');
+}
+
+export async function unassignStudent(formData) {
+  const admin = await requireRole(STAFF);
+  const student_id = String(formData.get('student_id') ?? '');
+  if (!student_id) return;
+  const { error } = await supabaseAdmin().from('students').update({ parent_id: null }).eq('id', student_id);
+  if (!error) await log(admin, 'student_unassigned', { student_id });
+  revalidatePath('/admin');
 }

@@ -14,7 +14,7 @@ export default async function ResultsList() {
       {!students?.length && <p className="muted">No students yet. Add a parent and child on the admin page first.</p>}
       {students?.map((s) => (
         <div className="card row" key={s.id}>
-          <div><strong>{s.full_name}</strong> <span className="muted">{s.class_name} · parent: {s.profiles?.full_name}</span></div>
+          <div><strong>{s.full_name}</strong> <span className="muted">{s.class_name} · {s.profiles?.full_name ? `parent: ${s.profiles.full_name}` : 'no parent assigned yet'}</span></div>
           <a href={`/admin/results/${s.id}`}>Enter / edit results →</a>
         </div>
       ))}
