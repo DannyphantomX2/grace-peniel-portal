@@ -11,7 +11,7 @@ export async function saveResult(_prev, formData) {
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return { error: 'Please sign in again.' };
   const { data: me } = await sb.from('profiles').select('role').eq('id', user.id).single();
-  if (me?.role !== 'admin') return { error: 'Admins only.' };
+  if (!['admin', 'teacher'].includes(me?.role)) return { error: 'Not allowed.' };
 
   let p;
   try { p = JSON.parse(String(formData.get('payload'))); }
