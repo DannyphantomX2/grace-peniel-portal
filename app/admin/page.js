@@ -1,3 +1,4 @@
+import EditParent from "./edit-parent";
 import ResetPasswordButton from "./reset-password-button";
 import { supabaseServer } from '@/lib/supabase-server';
 import AddParentForm from './add-parent-form';
@@ -60,6 +61,7 @@ export default async function AdminHome() {
               </form>)}
             </div>
             {isAdmin && <ResetPasswordButton id={p.id} />}
+            <EditParent parent={p} />
             <ul>
               {kids.map((k) => <li key={k.id}>{k.full_name}, {k.class_name} <form action={unassignStudent} style={{ display: 'inline' }}><input type="hidden" name="student_id" value={k.id} /><button className="quiet">Unassign</button></form></li>)}
               {!kids.length && <li className="muted">No children linked yet.</li>}
