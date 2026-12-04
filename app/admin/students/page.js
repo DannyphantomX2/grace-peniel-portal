@@ -1,5 +1,6 @@
 import { supabaseServer } from '@/lib/supabase-server';
 import { EditStudent, DeleteStudent } from './student-forms';
+import SearchableList from '@/components/searchable-list';
 
 export default async function Students({ searchParams }) {
   const sp = await searchParams;
@@ -29,19 +30,26 @@ export default async function Students({ searchParams }) {
       </form>
 
       <h2>{students.length} student{students.length === 1 ? '' : 's'}</h2>
-      {!students.length && <p className="muted">No students to show.</p>}
-      {students.map((s) => (
-        <div className="card" key={s.id}>
-          <div className="row">
-            <div>
-              <strong>{s.full_name}</strong> <span className="muted">{s.class_name}{s.sex ? ` · ${s.sex}` : ''}</span>
-              <div className="muted">{s.profiles?.full_name ? `Parent: ${s.profiles.full_name}` : 'No parent assigned yet'}</div>
+      {!students.length ? (
+        <p className="muted">No students to show.</p>
+      ) : (
+        <SearchableList entries={students.map((s) => ({
+          key: s.id,
+          text: `${s.full_name} ${s.class_name} ${s.profiles?.full_name ?? ''}`,
+          node: (
+            <div className="card">
+              <div className="row">
+                <div>
+                  <strong>{s.full_name}</strong> <span className="muted">{s.class_name}{s.sex ? ` · ${s.sex}` : ''}</span>
+                  <div className="muted">{s.profiles?.full_name ? `Parent: ${s.profiles.full_name}` : 'No parent assigned yet'}</div>
+                </div>
+                {isAdmin && <DeleteStudent id={s.id} name={s.full_name} />}
+              </div>
+              <EditStudent student={s} parents={parents ?? []} classes={classes} />
             </div>
-            {isAdmin && <DeleteStudent id={s.id} name={s.full_name} />}
-          </div>
-          <EditStudent student={s} parents={parents ?? []} classes={classes} />
-        </div>
-      ))}
+          ),
+        }))} />
+      )}
     </main>
   );
 }
