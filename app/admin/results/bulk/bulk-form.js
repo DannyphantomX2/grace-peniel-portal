@@ -1,9 +1,10 @@
 'use client';
-import { useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useState, useTransition } from 'react';
+import { findSettings, fillBlanks } from '@/lib/term-settings';
 import { buildTemplate, parseSheet } from '@/lib/bulk-parse';
 import { saveBulk } from './actions';
 
-export default function BulkForm({ students }) {
+export default function BulkForm({ students, termSettings = [] }) {
   const classes = useMemo(() => [...new Set(students.map((s) => s.class_name))].sort(), [students]);
   const [f, setF] = useState({ className: classes[0] ?? '', term: '1', session: '', daysOpen: '', nextTerm: '', vacation: '', subjects: '' });
   const [parsed, setParsed] = useState(null);
@@ -11,6 +12,12 @@ export default function BulkForm({ students }) {
   const [pending, start] = useTransition();
   const set = (k, v) => setF((o) => ({ ...o, [k]: v }));
   const classStudents = students.filter((s) => s.class_name === f.className);
+
+  // fill the school-wide dates for this term into any box that is still empty
+  useEffect(() => {
+    const s = findSettings(termSettings, f.session, f.term);
+    if (s) setF((o) => fillBlanks(o, s));
+  }, [f.term, f.session]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function download() {
     const subjects = [...new Set(f.subjects.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean))];

@@ -11,6 +11,8 @@ export default async function StudentResults({ params, searchParams }) {
 
   const { data: existing } = await sb.from('results').select('id, term, session, status').eq('student_id', studentId).eq('kind', 'term').order('session', { ascending: false }).order('term');
 
+  const { data: termSettings } = await sb.from('term_settings').select('session, term, days_open, next_term_begins, vacation_date');
+
   let initial = null;
   if (sp.term && sp.session) {
     const { data } = await sb.from('results').select('*').eq('student_id', studentId).eq('kind', 'term').eq('term', sp.term).eq('session', sp.session).maybeSingle();
@@ -38,7 +40,7 @@ export default async function StudentResults({ params, searchParams }) {
       )}
 
       <h2>{initial ? 'Edit result' : 'New result'}</h2>
-      <ResultForm key={`${sp.term}-${sp.session}`} studentId={studentId} initial={initial} />
+      <ResultForm key={`${sp.term}-${sp.session}`} studentId={studentId} initial={initial} termSettings={termSettings ?? []} />
     </main>
   );
 }

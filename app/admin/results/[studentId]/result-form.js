@@ -1,5 +1,6 @@
 'use client';
-import { useState, useActionState } from 'react';
+import { useState, useEffect, useActionState } from 'react';
+import { findSettings, fillBlanks } from '@/lib/term-settings';
 import { saveResult } from '../actions';
 import { computeSheet } from '@/lib/grading';
 
@@ -9,7 +10,7 @@ const RATINGS = [
 ];
 const blankRow = () => ({ name: '', test1: '', test2: '', exam: '' });
 
-export default function ResultForm({ studentId, initial }) {
+export default function ResultForm({ studentId, initial, termSettings = [] }) {
   const [f, setF] = useState({
     studentId,
     term: initial?.term ?? 1, session: initial?.session ?? '', age: initial?.age ?? '',
@@ -19,6 +20,12 @@ export default function ResultForm({ studentId, initial }) {
     affective: initial?.affective ?? {}, remark: initial?.teacher_remark ?? '',
   });
   const [state, action, pending] = useActionState(saveResult, null);
+
+  // once the term and session are known, fill the school-wide dates into any box that is still empty
+  useEffect(() => {
+    const s = findSettings(termSettings, f.session, f.term);
+    if (s) setF((o) => fillBlanks(o, s, 'total'));
+  }, [f.term, f.session]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const set = (k, v) => setF((o) => ({ ...o, [k]: v }));
   const setRow = (i, k, v) => set('subjects', f.subjects.map((r, j) => (j === i ? { ...r, [k]: v } : r)));

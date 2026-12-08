@@ -24,7 +24,7 @@ export default async function AdminHome() {
         <form action={signOut}><button>Sign out</button></form>
       </div>
 
-      <p><a href="/admin/results">Enter student results →</a> &nbsp;·&nbsp; <a href="/admin/students">Students →</a> &nbsp;·&nbsp; <a href="/admin/payments">Payments →</a> &nbsp;·&nbsp; {isAdmin && <><a href="/admin/fees">Fees →</a> &nbsp;·&nbsp; </>}<a href="/admin/balances">Who owes what →</a> &nbsp;·&nbsp; <a href="/campus">Campus map →</a> &nbsp;·&nbsp; <a href="/story">Our story →</a> &nbsp;·&nbsp; <a href="/admin/complaints">Complaints →</a> &nbsp;·&nbsp; <a href="/admin/announcements">Announcements →</a> &nbsp;·&nbsp; <a href="/admin/activity">Activity log →</a>{isAdmin && <> &nbsp;·&nbsp; <a href="/admin/teachers">Teachers →</a></>}</p>
+      <p><a href="/admin/results">Enter student results →</a> &nbsp;·&nbsp; <a href="/admin/students">Students →</a> &nbsp;·&nbsp; <a href="/admin/term">Term dates →</a> &nbsp;·&nbsp; <a href="/admin/payments">Payments →</a> &nbsp;·&nbsp; {isAdmin && <><a href="/admin/fees">Fees →</a> &nbsp;·&nbsp; </>}<a href="/admin/balances">Who owes what →</a> &nbsp;·&nbsp; <a href="/campus">Campus map →</a> &nbsp;·&nbsp; <a href="/story">Our story →</a> &nbsp;·&nbsp; <a href="/admin/complaints">Complaints →</a> &nbsp;·&nbsp; <a href="/admin/announcements">Announcements →</a> &nbsp;·&nbsp; <a href="/admin/activity">Activity log →</a>{isAdmin && <> &nbsp;·&nbsp; <a href="/admin/teachers">Teachers →</a></>}</p>
 
       <h2>Add a parent</h2>
       <AddParentForm />
